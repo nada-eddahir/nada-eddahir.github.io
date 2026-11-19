@@ -6,7 +6,7 @@ The site covers my research, projects, experience and coursework.
 ## About this site
 
 - A single static page (`index.html`) with no build step or framework
-- Light and dark themes that follow your system setting, plus a manual toggle
+- Dark theme, with an animated ASCII flower bouquet rendered in the browser
 - Hosted on GitHub Pages
 
 ## Contact

@@ -14,55 +14,9 @@
   <!-- Fonts from Fontshare: Clash Grotesk for headings, General Sans for text. -->
   <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 
-  <!-- Applies the saved light/dark choice before the page draws, so it doesn't flash. -->
-  <script>
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) {}
-  </script>
-
   <style>
-    /* ---------- Colors ---------- */
+    /* ---------- Colors (the site is dark only) ---------- */
     :root {
-      --bg: #f2f4f3;
-      --surface: #ffffff;
-      --text: #172236;
-      --muted: #5a6577;
-      --line: #d9dee3;
-      --accent: #1a4fb5;
-
-      /* One accent per project card */
-      --c-teal: #0e6f68;
-      --c-indigo: #3f3ab8;
-      --c-rose: #b0285f;
-      --c-amber: #a85a12;
-      --c-sky: #0a6297;
-      --c-plum: #6a2c91;
-
-      --display: "Clash Grotesk", "Arial Narrow", system-ui, sans-serif;
-      --body: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --wide: 72rem;
-      --radius-lg: 18px;
-      --radius-sm: 8px;
-    }
-
-    /* Dark colors: used when the device is in dark mode (unless the visitor
-       picked light with the toggle) or when the visitor picked dark. */
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --bg: #0e1420;
-        --surface: #161e2d;
-        --text: #e6ebf2;
-        --muted: #9aa6b8;
-        --line: #273245;
-        --accent: #8fb0ff;
-        --c-teal: #4fc2b6; --c-indigo: #a3a0ff; --c-rose: #f28bb4;
-        --c-amber: #f0b16a; --c-sky: #6cc0f0; --c-plum: #c99af0;
-      }
-    }
-    :root[data-theme="dark"] {
       color-scheme: dark;
       --bg: #0e1420;
       --surface: #161e2d;
@@ -70,8 +24,16 @@
       --muted: #9aa6b8;
       --line: #273245;
       --accent: #8fb0ff;
+
+      /* One accent per project card */
       --c-teal: #4fc2b6; --c-indigo: #a3a0ff; --c-rose: #f28bb4;
       --c-amber: #f0b16a; --c-sky: #6cc0f0; --c-plum: #c99af0;
+
+      --display: "Clash Grotesk", "Arial Narrow", system-ui, sans-serif;
+      --body: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --wide: 72rem;
+      --radius-lg: 18px;
+      --radius-sm: 8px;
     }
 
     /* ---------- Base ---------- */
@@ -112,10 +74,6 @@
     .nav { display: flex; gap: 1.25rem; }
     .nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem; }
     .nav a:hover { color: var(--text); }
-    .theme-toggle {
-      border: 1px solid var(--line); background: var(--surface); color: var(--text);
-      width: 2.4rem; height: 2.4rem; border-radius: 50%; cursor: pointer; font-size: 1rem;
-    }
     @media (max-width: 720px) { .nav { display: none; } }
 
     /* ---------- Hero ---------- */
@@ -369,7 +327,6 @@
         <a href="#coursework">Courses</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">◐</button>
     </div>
   </header>
 
@@ -1096,11 +1053,6 @@
       let fontPx = 8, dpr = 1, t = still ? 8 : 0, last = 0, visible = false, started = still;
       let yawDrag = 0, dragX = null, raf = 0;
 
-      const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
-      const isLight = () => {
-        const set = document.documentElement.dataset.theme;
-        return set ? set === "light" : !darkMQ.matches;
-      };
       function size() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -1118,15 +1070,13 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.font = fontPx * dpr + "px " + FONT;
         ctx.textBaseline = "top";
-        // On the light theme the same colours would wash out, so they are drawn as darker inks.
-        const k = isLight() ? 0.6 : 1;
         const offX = (canvas.width - out.cols * grid.cellW * dpr) / 2;
         const offY = (canvas.height - out.rows * grid.cellH * dpr) / 2;
         for (let r = 0; r < out.rows; r++) {
           for (let c = 0; c < out.cols; c++) {
             const i = r * out.cols + c, ch = out.glyph[i];
             if (ch === " ") continue;
-            ctx.fillStyle = "rgb(" + (out.rgb[i * 3] * k | 0) + "," + (out.rgb[i * 3 + 1] * k | 0) + "," + (out.rgb[i * 3 + 2] * k | 0) + ")";
+            ctx.fillStyle = "rgb(" + out.rgb[i * 3] + "," + out.rgb[i * 3 + 1] + "," + out.rgb[i * 3 + 2] + ")";
             ctx.fillText(ch, offX + c * grid.cellW * dpr, offY + r * grid.cellH * dpr);
           }
         }
@@ -1150,9 +1100,6 @@
         if (visible) wake();
       }, { threshold: 0.25 }).observe(canvas);
       document.addEventListener("visibilitychange", wake);
-      // Redraw when the theme changes (toggle button or system setting).
-      new MutationObserver(() => draw(0)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-      darkMQ.addEventListener("change", () => draw(0));
       replay.addEventListener("click", () => { t = 0; yawDrag = 0; wake(); });
 
       canvas.addEventListener("pointerdown", (e) => { dragX = e.clientX; canvas.classList.add("dragging"); canvas.setPointerCapture(e.pointerId); wake(); });
@@ -1165,15 +1112,6 @@
       canvas.addEventListener("pointerup", end);
       canvas.addEventListener("pointercancel", end);
     })();
-    const toggle = document.querySelector(".theme-toggle");
-    toggle.addEventListener("click", () => {
-      const root = document.documentElement;
-      const isDark = root.dataset.theme
-        ? root.dataset.theme === "dark"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      root.dataset.theme = isDark ? "light" : "dark";
-      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    });
   </script>
 </body>
 </html>
