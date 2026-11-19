@@ -121,7 +121,7 @@
     /* ---------- Hero ---------- */
     .hero { padding-top: 5rem; padding-bottom: 4.5rem; }
     .hero h1 {
-      font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1;
@@ -140,14 +140,10 @@
       border: 3px solid var(--surface);
       box-shadow: 0 0 0 1px var(--line);
     }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem;
-      margin-top: 2.5rem; align-items: center;
-    }
-    .hero-lede { font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.45; max-width: 38rem; margin: 0; }
-    .now { border-left: 3px solid var(--accent); padding-left: 1.25rem; font-size: 1rem; }
+    .hero-lede { font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.6; max-width: 36rem; margin: 1.75rem 0 0; }
+    .now { border-left: 3px solid var(--accent); padding-left: 1.1rem; font-size: .95rem; margin-top: 1.5rem; }
     .now p { margin: 0 0 .35rem; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
     .btn {
       display: inline-block; padding: .7rem 1.2rem; border-radius: 999px;
       border: 1px solid var(--line); background: var(--surface);
@@ -160,7 +156,7 @@
       width: 2.9rem; height: 2.9rem; padding: 0;
     }
     .btn.icon svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; gap: 2rem; } .hero { padding-top: 3.5rem; } }
+    @media (max-width: 820px) { .hero { padding-top: 3.5rem; } }
 
     /* The intro fills the first screen; a "Scroll" cue sits at the bottom. */
     .hero {
@@ -334,6 +330,22 @@
 
     /* ---------- Contact ---------- */
     .contact h2 { font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -0.03em; max-width: 14ch; }
+    /* ---------- ASCII bouquet (right side of the intro) ---------- */
+    .hero-main { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+    @media (max-width: 820px) { .hero-main { grid-template-columns: 1fr; } }
+    .bouquet-wrap { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    @media (max-width: 820px) { .bouquet-wrap { max-width: 26rem; width: 100%; justify-self: center; } }
+    .bouquet {
+      display: block; width: 100%; aspect-ratio: 5 / 6; max-height: 72svh;
+      cursor: grab; touch-action: pan-y;
+    }
+    .bouquet.dragging { cursor: grabbing; }
+    .replay {
+      font: inherit; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px;
+      padding: .35rem .9rem; cursor: pointer;
+    }
+    .replay:hover { color: var(--text); border-color: var(--text); }
     .contact .mail { display: inline-block; margin-top: 1rem; font-family: var(--display); font-size: clamp(1.4rem, 3.5vw, 2.2rem); font-weight: 500; }
 
     footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .92rem; }
@@ -366,36 +378,44 @@
     <!-- ===================== HERO ===================== -->
     <div class="hero wrap" id="top">
       
-      <div class="hero-top">
-        <img class="portrait" src="images/me.jpg" alt="Portrait of Nada Eddahir" width="136" height="136">
-        <h1>Nada Eddahir</h1>
-      </div>
-      <div class="hero-grid">
-        <p class="hero-lede">
-          I'm a Computer Science master's student at ETH Zürich, focused on making
-          large language models reliable enough to be trusted in high-stakes domains
-          such as healthcare. My experience spans research labs and student engineering
-          teams, from studying LLM prediction stability at ETH's ADAMMA Lab and
-          multi-agent coordination at EPFL's Distributed Computing Lab, to building
-          rover navigation for EPFL Xplore and satellite communications for the
-          EPFL Spacecraft Team.
-        </p>
-        <div class="now">
-          <p><strong>Now:</strong> Research Assistant, ADAMMA Lab, ETH Zürich</p>
-          <p class="muted">Based in Zürich. Speaks French, English, Arabic and Spanish.</p>
+      <div class="hero-main">
+        <div class="hero-text">
+        <div class="hero-top">
+          <img class="portrait" src="images/me.jpg" alt="Portrait of Nada Eddahir" width="136" height="136">
+          <h1>Nada Eddahir</h1>
         </div>
-      </div>
-      <div class="hero-links">
-        <a class="btn primary" href="resume.pdf">Resume (PDF)</a>
-        <a class="btn icon" href="https://github.com/nadaedh" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-        </a>
-        <a class="btn icon" href="https://www.linkedin.com/in/nada-eddahir-0a45192b4/" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-        </a>
-        <a class="btn icon" href="mailto:neddahir@ethz.ch" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .9v11.6h16V6.4l-8 5.6-8-5.6ZM5.9 6h12.2L12 10.27 5.9 6Z"/></svg>
-        </a>
+          <p class="hero-lede">
+            I'm a Computer Science master's student at ETH Zürich, focused on making
+            large language models reliable enough to be trusted in high-stakes domains
+            such as healthcare. My experience spans research labs and student engineering
+            teams, from studying LLM prediction stability at ETH's ADAMMA Lab and
+            multi-agent coordination at EPFL's Distributed Computing Lab, to building
+            rover navigation for EPFL Xplore and satellite communications for the
+            EPFL Spacecraft Team.
+          </p>
+          <div class="now">
+            <p><strong>Now:</strong> Research Assistant, ADAMMA Lab, ETH Zürich</p>
+            <p class="muted">Based in Zürich. Speaks French, English, Arabic and Spanish.</p>
+          </div>
+        <div class="hero-links">
+          <a class="btn primary" href="resume.pdf">Resume (PDF)</a>
+          <a class="btn icon" href="https://github.com/nadaedh" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a class="btn icon" href="https://www.linkedin.com/in/nada-eddahir-0a45192b4/" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a class="btn icon" href="mailto:neddahir@ethz.ch" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .9v11.6h16V6.4l-8 5.6-8-5.6ZM5.9 6h12.2L12 10.27 5.9 6Z"/></svg>
+          </a>
+        </div>
+        </div>
+          <!-- ASCII bouquet: a small 3D scene drawn in text characters.
+               It grows when scrolled into view; drag it to turn it. -->
+          <figure class="bouquet-wrap">
+            <canvas class="bouquet" role="img" aria-label="Animated ASCII art bouquet of tulips and daisies in a paper wrap"></canvas>
+            <button class="replay" type="button" hidden>Replay</button>
+          </figure>
       </div>
       <a class="scroll-cue" href="#work" aria-label="Scroll to Selected Work">
         Scroll
@@ -760,6 +780,391 @@
   <script>
     // Lets iPhone/iPad show the pressed style on course cards.
     document.addEventListener('touchstart', function () {}, { passive: true });
+    // ---------- ASCII bouquet renderer ----------
+    // ASCII bouquet: a small 3D scene (tulips, daisies, baby's breath, paper wrap)
+    // sampled as points, shaded, and drawn into a grid of characters.
+    function createBouquet(grid) {
+      // ---------- small vector helpers ----------
+      const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+      const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+      const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+      const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+      const ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+      const lerp = (a, b, t) => a + (b - a) * t;
+      function basis(A) {
+        const up = Math.abs(A[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        const E1 = norm(cross(A, up));
+        return [E1, cross(A, E1)];
+      }
+      function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+      // ---------- palette (on a dark panel) ----------
+      const C = {
+        stem: [96, 170, 84], leaf: [70, 150, 88], paper: [214, 186, 150], paperIn: [170, 140, 108],
+        ribbon: [236, 96, 140], daisy: [246, 242, 232], disk: [244, 182, 46], breath: [236, 236, 248],
+        tulips: [[242, 112, 112], [196, 120, 224], [247, 196, 86], [244, 140, 180]],
+      };
+      const RAMP = ".,:;-=+*oxO#%@";
+      const LIGHT = norm([-0.45, 0.6, 0.75]);
+
+      // ---------- the bouquet layout ----------
+      const TIE = [0, -0.95, 0];
+      const R = rng(11);
+      // A few large flowers, placed by hand so each one reads clearly.
+      const flowers = [
+        { kind: "breath", h: [-0.3, 0.62, -0.3] },
+        { kind: "breath", h: [0.34, 0.66, -0.32] },
+        { kind: "breath", h: [0.02, 0.8, -0.38] },
+        { kind: "tulip", h: [0.02, 0.5, -0.05], c: 0 },
+        { kind: "tulip", h: [-0.46, 0.24, 0.0], c: 1 },
+        { kind: "tulip", h: [0.48, 0.28, -0.02], c: 2 },
+        { kind: "daisy", h: [-0.7, 0.1, 0.22] },
+        { kind: "daisy", h: [0.7, 0.14, 0.2] },
+        { kind: "daisy", h: [-0.3, 0.0, 0.55] },
+        { kind: "daisy", h: [0.3, 0.18, 0.5] },
+        { kind: "tulip", h: [0.0, 0.0, 0.62], c: 3 },
+      ];  flowers.forEach((f, i) => {
+        f.axis = f.kind === "daisy" ? norm([f.h[0] * 0.7, 0.55, 1]) : norm([f.h[0] * 0.6, 1.2, f.h[2] * 0.5]);
+        f.delay = 0.09 * i + R() * 0.3;
+        f.ctrl = [f.h[0] * 0.25, lerp(TIE[1], f.h[1], 0.55), f.h[2] * 0.25];
+        if (f.kind === "breath") {
+          f.buds = [];
+          for (let k = 0; k < 26; k++) {
+            const a = R() * Math.PI * 2, r = Math.sqrt(R()) * 0.2, y = (R() - 0.3) * 0.18;
+            f.buds.push([Math.cos(a) * r, y, Math.sin(a) * r, R()]);
+          }
+        }
+      });
+      const leaves = [-2.8, -2.0, -1.2, -0.4, 0.4, 1.1, 1.8, 2.5].map((a, k) => ({
+        at: k * 0.08,
+        base: [Math.cos(a) * 0.5, -0.3, Math.sin(a) * 0.5],
+        dir: norm([Math.cos(a), 1.5 + 0.4 * (k % 3), Math.sin(a)]),
+        L: 0.42 + 0.1 * (k % 3), w: 0.07,
+      }));
+
+      // ---------- buffers ----------
+      let cols = 0, rows = 0, zbuf, ibuf, cbuf, gbuf, pbuf, part = 0;
+      const out = { cols: 0, rows: 0, glyph: null, rgb: null };
+      function resize(c, r) {
+        cols = c; rows = r;
+        zbuf = new Float32Array(c * r); ibuf = new Float32Array(c * r);
+        cbuf = new Uint8ClampedArray(c * r * 3); gbuf = new Int16Array(c * r); pbuf = new Int32Array(c * r);
+        out.cols = c; out.rows = r;
+        out.glyph = new Array(c * r).fill(" ");
+        out.rgb = new Uint8ClampedArray(c * r * 3);
+      }
+
+      // ---------- camera ----------
+      let yaw = 0, pitch = 0.18, cy0, sy0, cp, sp, S, cx, cyy, aspect;
+      const CAM = 5;
+      function setCamera() {
+        cy0 = Math.cos(yaw); sy0 = Math.sin(yaw); cp = Math.cos(pitch); sp = Math.sin(pitch);
+        aspect = grid.cellH / grid.cellW;               // cells are taller than wide
+        S = Math.min(cols * 0.94 / 2.1, rows * aspect * 0.94 / 2.55);  // units -> cell widths
+        cx = cols / 2; cyy = rows / 2;
+      }
+      const view = (p) => {               // world -> camera space
+        const x = p[0] * cy0 + p[2] * sy0, z = -p[0] * sy0 + p[2] * cy0;
+        const y = p[1] * cp - z * sp, z2 = p[1] * sp + z * cp;
+        return [x, y, z2];
+      };
+
+      // Write one point. n = world normal (or null for lines/dots), glyph = fixed char index or -1.
+      function splat(p, n, col, glyph, shine, oriented) {
+        const v = view(p);
+        const depth = CAM - v[2];
+        if (depth <= 0.1) return;
+        const k = CAM / depth;
+        const c = Math.round(cx + v[0] * k * S);
+        const r = Math.round(cyy - (v[1] + 0.3) * k * S / aspect);
+        if (c < 0 || r < 0 || c >= cols || r >= rows) return;
+        const i = r * cols + c;
+        if (zbuf[i] !== 0 && zbuf[i] <= depth) return;
+        let s = 0.75, inner = 1;
+        if (n) {
+          let vn = view(n);
+          const toCam = norm([-v[0], -v[1], CAM - v[2]]);
+          if (dot(vn, toCam) < 0) { vn = mul(vn, -1); if (oriented) inner = 0.62; }
+          s = 0.16 + 0.84 * Math.max(0, dot(vn, LIGHT));
+          s += (shine || 0) * Math.pow(Math.max(0, dot(vn, toCam)), 10);
+          s *= inner;
+        }
+        zbuf[i] = depth; ibuf[i] = clamp(s, 0, 1); gbuf[i] = glyph; pbuf[i] = part;
+        cbuf[i * 3] = col[0]; cbuf[i * 3 + 1] = col[1]; cbuf[i * 3 + 2] = col[2];
+      }
+      // Sample a surface P(u, v) on a nu x nv grid and splat it with numeric normals.
+      function surface(P, nu, nv, col, shine, outward) {
+        part++;
+        const uMax = 1, dens = Math.max(1, S / 40);
+        nu = Math.ceil(nu * dens); nv = Math.ceil(nv * dens);
+        for (let a = 0; a <= nu; a++) {
+          const u = (a / nu) * uMax;
+          for (let b = 0; b <= nv; b++) {
+            const v = b / nv * 2 - 1;
+            const p = P(u, v);
+            const du = sub(P(u + 0.01, v), p), dv = sub(P(u, v + 0.02), p);
+            let n = norm(cross(du, dv));
+            if (outward) { const o = outward(p); if (dot(n, o) < 0) n = mul(n, -1); }
+            splat(p, n, typeof col === "function" ? col(u, v) : col, -1, shine, !!outward);
+          }
+        }
+      }
+      function lineGlyph(a, b) {          // pick | / \ - from the on-screen direction
+        const va = view(a), vb = view(b);
+        const dx = (vb[0] - va[0]), dy = (vb[1] - va[1]) / aspect * 1.0;
+        const ang = Math.atan2(dy, dx);
+        const t = ((ang % Math.PI) + Math.PI) % Math.PI;      // 0..pi
+        if (t < 0.4 || t > 2.74) return "-";
+        if (t < 1.18) return "/";
+        if (t < 1.96) return "|";
+        return "\\";
+      }
+      const shade = (col, f) => [col[0] * f, col[1] * f, col[2] * f];
+
+      // ---------- parts ----------
+      const bez = (a, c, b, t) => add(add(mul(a, (1 - t) * (1 - t)), mul(c, 2 * (1 - t) * t)), mul(b, t * t));
+      function stem(f, g, sway) {
+        const H = add(f.h, sway);
+        const base = [0, -1.3, 0];
+        const n = Math.ceil(140 * Math.max(1, S / 40));
+        for (let k = 0; k <= n * g; k++) {
+          const t = k / n;
+          // lower part runs straight from the base to the tie, then curves to the flower
+          const p = t < 0.25 ? add(base, mul(sub(TIE, base), t / 0.25)) : bez(TIE, f.ctrl, H, (t - 0.25) / 0.75);
+          const q = t < 0.25 ? TIE : bez(TIE, f.ctrl, H, Math.min(1, (t - 0.25) / 0.75 + 0.02));
+          const gl = lineGlyph(p, q);
+          splat(p, null, shade(C.stem, 0.8 + 0.3 * t), gl === "|" ? -2 : gl === "/" ? -3 : gl === "\\" ? -4 : -5);
+        }
+        return H;
+      }
+      function tulip(H, A, col, b) {
+        if (b <= 0) return;
+        const [E1, E2] = basis(A);
+        const size = lerp(0.35, 1, b) * 0.4;
+        for (let p = 0; p < 6; p++) {
+          const inner = p % 2 === 1;
+          const phi0 = p * Math.PI / 3 + 0.3;
+          const open = (inner ? 0.12 : 0.28) * b;
+          surface((u, v) => {
+            const w = Math.sin(Math.PI * Math.pow(u, 0.75)) * (inner ? 0.42 : 0.5);
+            const phi = phi0 + v * w;
+            const r = size * (0.32 * Math.sin(u * Math.PI * 0.82) + 0.08 + open * u * u * 1.4) * (inner ? 0.9 : 1);
+            const h = size * 1.15 * u;
+            const cup = 1 - 0.18 * v * v;                       // petals curve inward across
+            const radial = add(mul(E1, Math.cos(phi) * r * cup), mul(E2, Math.sin(phi) * r * cup));
+            return add(add(H, mul(A, h)), radial);
+          }, 22, 10, (u) => shade(col, lerp(0.7, 1.08, u) * (inner ? 0.88 : 1)), 0.35);
+        }
+      }
+      function daisy(H, A, b) {
+        if (b <= 0) return;
+        const [E1, E2] = basis(A);
+        const n = 16, len = 0.2 * ease(b), rc = 0.07;
+        for (let k = 0; k < n; k++) {
+          const phi = k * Math.PI * 2 / n;
+          const d = add(mul(E1, Math.cos(phi)), mul(E2, Math.sin(phi)));
+          const side = cross(A, d);
+          surface((u, v) => {
+            const r = rc + u * len;
+            const w = 0.02 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.85 + 0.15)), 0.5);
+            const droop = -0.035 * u * u * b + 0.08 * (1 - b) * u;
+            return add(add(add(H, mul(d, r)), mul(side, v * w)), mul(A, droop));
+          }, 14, 4, C.daisy, 0.2);
+        }
+        // seed disk: a low dome
+        surface((u, v) => {
+          const phi = (v + 1) * Math.PI, r = rc * 1.05 * u;
+          const dome = 0.045 * (1 - u * u);
+          return add(add(H, add(mul(E1, Math.cos(phi) * r), mul(E2, Math.sin(phi) * r))), mul(A, dome));
+        }, 6, 24, (u, v) => shade(C.disk, 0.75 + 0.35 * Math.abs(Math.sin(v * 9 + u * 6))), 0.1);
+      }
+      function breath(f, H, b) {
+        if (b <= 0) return;
+        for (const [x, y, z, ph] of f.buds) {
+          if (ph > b) continue;
+          const p = add(H, [x, y, z]);
+          // tiny branch, then a dot-flower
+          for (let t = 0; t <= 1; t += 0.12) splat(add(H, mul([x, y, z], t)), null, shade(C.stem, 0.9), -6);
+          splat(p, null, C.breath, ph > 0.5 ? -7 : -8);
+        }
+      }
+      function leaf(lf, g) {
+        if (g <= 0) return;
+        const base = lf.base;
+        const L = lf.L * g, side = norm(cross(lf.dir, [0, 1, 0]));
+        surface((u, v) => {
+          const w = lf.w * Math.sin(Math.PI * Math.pow(u, 0.7)) * Math.sqrt(g);
+          const curl = 0.04 * v * v;
+          return add(add(add(base, mul(lf.dir, u * L)), [0, -0.45 * u * u * L + curl, 0]), mul(side, v * w));
+        }, 28, 6, (u, v) => shade(C.leaf, 0.8 + 0.25 * u + (Math.abs(v) < 0.2 ? 0.18 : 0)), 0.15);
+      }
+      function wrap(g) {
+        if (g <= 0) return;
+        const tipY = -1.45, topY = -0.18;
+        const grown = ease(g);                                       // the cone builds up from its tip
+        surface((u0, v) => {
+          const u = u0 * grown;
+          const phi = (v + 1) * Math.PI;
+          const rim = 0.11 * Math.sin(phi * 3 + 0.7) * u * u;      // uneven paper edge
+          const y = lerp(tipY, topY, u) + rim;
+          const r = 0.6 * Math.pow(u, 0.9) * (1 + 0.05 * Math.sin(phi * 9)) + 0.32 * u * u * u;
+          return [Math.cos(phi) * r, y, Math.sin(phi) * r];
+        }, 60, 170, (u, v) => {
+          const pleat = 0.9 + 0.12 * Math.sin((v + 1) * Math.PI * 9);
+          return shade(C.paper, pleat * lerp(0.85, 1.05, u));
+        }, 0.1, (p) => [p[0], -0.3, p[2]]);
+        // ribbon band and two tails
+        if (g > 0.7) {
+          const rb = ease((g - 0.7) / 0.3);
+          surface((u, v) => {
+            const phi = (v + 1) * Math.PI, y = -0.88 + (u - 0.5) * 0.07, q = (y - tipY) / (topY - tipY);
+            const r = 0.6 * Math.pow(q, 0.9) + 0.32 * q * q * q + 0.015;
+            return [Math.cos(phi) * r, y, Math.sin(phi) * r];
+          }, 3, Math.max(2, Math.round(110 * rb)), C.ribbon, 0.4, (p) => [p[0], 0, p[2]]);
+        }
+      }
+
+      // ---------- one frame ----------
+      // t: seconds since the start of the growth animation.
+      function render(t, yawAngle) {
+        yaw = yawAngle; setCamera();
+        zbuf.fill(0); gbuf.fill(0); part = 0;
+        const wrapG = ease(t / 0.9);
+        wrap(wrapG);
+        for (const lf of leaves) leaf(lf, ease((t - 1.2 - lf.at) / 1.1));
+        const idle = Math.max(0, t - 5);
+        for (const f of flowers) {
+          const g = ease((t - 0.7 - f.delay * 0.6) / 1.5);
+          if (g <= 0) continue;
+          const sway = [0.02 * Math.sin(idle * 1.3 + f.delay * 7), 0, 0.02 * Math.cos(idle * 1.1 + f.delay * 5)];
+          const H = stem(f, g, mul(sway, ease(idle)));
+          if (g < 1) continue;
+          const b = ease((t - 2.4 - f.delay) / 1.4);
+          const A = norm(add(f.axis, mul(sway, 2)));
+          if (f.kind === "tulip") tulip(H, A, C.tulips[f.c], b);
+          else if (f.kind === "daisy") daisy(H, A, b);
+          else breath(f, H, b);
+        }
+        return finish();
+      }
+      function finish() {
+        // resolve: outline where a cell sits behind its neighbour, then pick glyphs
+        const top = RAMP.length - 1;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const i = r * cols + c;
+            if (zbuf[i] === 0) { out.glyph[i] = " "; continue; }
+            let s = ibuf[i];
+            const g = gbuf[i];
+            const z = zbuf[i];
+            let edge = false;
+            for (const j of [i - 1, i + 1, i - cols, i + cols]) {
+              if (j < 0 || j >= zbuf.length || zbuf[j] === 0) continue;
+              if (z - zbuf[j] > 0.12 || (pbuf[j] !== pbuf[i] && zbuf[j] < z)) edge = true;
+            }
+            if (edge && g === -1) s *= 0.5;
+            const fog = clamp(1.25 - (z - CAM + 1.2) * 0.25, 0.6, 1.1);
+            const lit = (0.45 + 0.75 * s) * fog;
+            out.rgb[i * 3] = Math.min(255, cbuf[i * 3] * lit);
+            out.rgb[i * 3 + 1] = Math.min(255, cbuf[i * 3 + 1] * lit);
+            out.rgb[i * 3 + 2] = Math.min(255, cbuf[i * 3 + 2] * lit);
+            out.glyph[i] =
+              g === -1 ? RAMP[clamp(Math.round(s * top), 1, top)] :
+              g === -2 ? "|" : g === -3 ? "/" : g === -4 ? "\\" : g === -5 ? "-" :
+              g === -6 ? "." : g === -7 ? "*" : "o";
+          }
+        }
+        return out;
+      }
+      return { resize, render };
+    }
+
+    // Drives the bouquet: sizes the character grid, plays the growth once it is
+    // on screen, then turns gently; drag to rotate, "Replay" to grow it again.
+    (function () {
+      const canvas = document.querySelector("canvas.bouquet");
+      const replay = document.querySelector(".replay");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+      const grid = { cellW: 6, cellH: 10 };
+      const scene = createBouquet(grid);
+      let fontPx = 8, dpr = 1, t = still ? 8 : 0, last = 0, visible = false, started = still;
+      let yawDrag = 0, dragX = null, raf = 0;
+
+      const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+      const isLight = () => {
+        const set = document.documentElement.dataset.theme;
+        return set ? set === "light" : !darkMQ.matches;
+      };
+      function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+        fontPx = w < 380 ? 6.5 : 7.5;
+        ctx.font = fontPx * dpr + "px " + FONT;
+        grid.cellW = ctx.measureText("M").width / dpr;
+        grid.cellH = fontPx * 1.12;
+        scene.resize(Math.floor(w / grid.cellW), Math.floor(h / grid.cellH));
+      }
+      function draw(now) {
+        const yaw = yawDrag + (still || t < 5 ? 0 : 0.5 * Math.sin((t - 5) * 0.22));
+        const out = scene.render(t, yaw);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = fontPx * dpr + "px " + FONT;
+        ctx.textBaseline = "top";
+        // On the light theme the same colours would wash out, so they are drawn as darker inks.
+        const k = isLight() ? 0.6 : 1;
+        const offX = (canvas.width - out.cols * grid.cellW * dpr) / 2;
+        const offY = (canvas.height - out.rows * grid.cellH * dpr) / 2;
+        for (let r = 0; r < out.rows; r++) {
+          for (let c = 0; c < out.cols; c++) {
+            const i = r * out.cols + c, ch = out.glyph[i];
+            if (ch === " ") continue;
+            ctx.fillStyle = "rgb(" + (out.rgb[i * 3] * k | 0) + "," + (out.rgb[i * 3 + 1] * k | 0) + "," + (out.rgb[i * 3 + 2] * k | 0) + ")";
+            ctx.fillText(ch, offX + c * grid.cellW * dpr, offY + r * grid.cellH * dpr);
+          }
+        }
+      }
+      function loop(now) {
+        raf = 0;
+        if (!visible || document.hidden) return;
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+        last = now;
+        if (!still) t += dt;
+        draw(now);
+        if (!still || dragX !== null) raf = requestAnimationFrame(loop);
+      }
+      function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
+
+      size(); draw(0);
+      new ResizeObserver(() => { size(); draw(0); }).observe(canvas);
+      new IntersectionObserver((entries) => {
+        visible = entries.some(e => e.isIntersecting);
+        if (visible && !started) { started = true; t = 0; replay.hidden = false; }
+        if (visible) wake();
+      }, { threshold: 0.25 }).observe(canvas);
+      document.addEventListener("visibilitychange", wake);
+      // Redraw when the theme changes (toggle button or system setting).
+      new MutationObserver(() => draw(0)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      darkMQ.addEventListener("change", () => draw(0));
+      replay.addEventListener("click", () => { t = 0; yawDrag = 0; wake(); });
+
+      canvas.addEventListener("pointerdown", (e) => { dragX = e.clientX; canvas.classList.add("dragging"); canvas.setPointerCapture(e.pointerId); wake(); });
+      canvas.addEventListener("pointermove", (e) => {
+        if (dragX === null) return;
+        yawDrag += (e.clientX - dragX) * 0.012; dragX = e.clientX;
+        if (still) draw(0);
+      });
+      const end = () => { dragX = null; canvas.classList.remove("dragging"); };
+      canvas.addEventListener("pointerup", end);
+      canvas.addEventListener("pointercancel", end);
+    })();
     const toggle = document.querySelector(".theme-toggle");
     toggle.addEventListener("click", () => {
       const root = document.documentElement;
