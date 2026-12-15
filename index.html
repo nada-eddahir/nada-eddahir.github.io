@@ -31,12 +31,14 @@
 
       --display: "Clash Grotesk", "Arial Narrow", system-ui, sans-serif;
       --body: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --wide: 72rem;
+      --wide: none;
       --radius-lg: 18px;
       --radius-sm: 8px;
     }
 
     /* ---------- Base ---------- */
+    @media (min-width: 1800px) { html { font-size: 112.5%; } }
+    @media (min-width: 2300px) { html { font-size: 125%; } }
     *, *::before, *::after { box-sizing: border-box; }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
@@ -56,7 +58,7 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
     img { max-width: 100%; display: block; }
 
-    .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+    .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 6rem); }
     .muted { color: var(--muted); }
 
     .skip-link { position: absolute; left: -999px; }
@@ -1060,7 +1062,7 @@
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) return;
         canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-        fontPx = w < 380 ? 6.5 : 7.5;
+        fontPx = Math.max(6.5, Math.min(11, w / 64));
         ctx.font = fontPx * dpr + "px " + FONT;
         grid.cellW = ctx.measureText("M").width / dpr;
         grid.cellH = fontPx * 1.12;
